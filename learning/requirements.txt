@@ -1,0 +1,2 @@
+anthropic
+# playwright   <- added in Step 2 (browser control)

@@ -1,0 +1,22 @@
+# Personal data - never commit
+profile/
+applications/
+tracker/
+*.pdf
+# Passwords live outside the project (~/JobApplyVault); this is a safety net in case one is copied here
+*password*.csv
+JobApplyVault/
+
+# Python
+__pycache__/
+.venv/
+
+# Screenshots of real forms may show personal details
+.claude/skills/job-apply/forms/screenshots/
+# Local Claude Code settings / caches
+.claude/settings.local.json
+learning/tracker.csv
+# Images anywhere (confirmations, screenshots)
+*.png
+*.jpg
+*.jpeg

@@ -1,0 +1,19 @@
+(Example posting - replace with a real one copied from LinkedIn)
+
+Backend Engineer - Acme Robotics (fictional)
+Remote, United States - Full-time
+
+Apply on company website: https://jobs.example.com/acme/backend-engineer
+
+About the role
+We're looking for a backend engineer to build the APIs that power our warehouse robots.
+
+Requirements
+- 2+ years of professional experience with Python
+- Experience designing REST APIs and working with SQL databases
+- Familiarity with cloud platforms (AWS or GCP)
+- Must be authorized to work in the US
+
+Nice to have
+- Experience with Kubernetes
+- Robotics or IoT background

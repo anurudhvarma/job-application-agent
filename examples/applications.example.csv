@@ -1,0 +1,3 @@
+id,company,role,location,work_mode,linkedin_url,apply_url,ats,fit_score,status,date_found,applied_at,salary_range,resume_version,referral,follow_up_date,last_update,notes
+20260101-01,Acme Analytics (fictional),Data Engineer,"Bangalore, India",hybrid,,https://acme.wd1.myworkdayjobs.com/External/job/IND/Data-Engineer_123/apply,Workday,8,applied,2026-01-01,2026-01-01 18:30,,resume.pdf,,2026-01-08,2026-01-01 18:30,Example row; success page confirmed
+20260101-02,Globex (fictional),Senior Data Engineer,"Hyderabad, India",onsite,,,Greenhouse,6,shortlisted,2026-01-01,,,,,,2026-01-01 18:35,Example: needs 8+ yrs
