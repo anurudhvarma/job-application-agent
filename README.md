@@ -23,6 +23,8 @@ and a from-scratch **Python agent loop** (`learning/`) using the Anthropic API t
 - **Privacy by design.** All personal data (`profile/`, `tracker/`, `applications/`, resume, screenshots) is git-ignored;
   `examples/` shows the expected formats with placeholders.
 
+Companion project: **[job-fit-scorer](https://github.com/anurudhvarma/job-fit-scorer)** — scores how well a CV fits a job (0–100) before applying.
+
 ## Tech
 Claude Code (skills, built-in browser automation) · Python (`anthropic`, `keyring`, `csv`, `http.server`) · Markdown/CSV data files
 
@@ -120,7 +122,7 @@ Ask "/job-apply tracker" for a summary, or say "I got an interview at Acme" to u
 | id | `YYYYMMDD-NN` |
 | company, role, location, work_mode | From the posting |
 | linkedin_url, apply_url, ats | Where it was found, where you applied, and which system the company uses (Workday, Greenhouse…) |
-| fit_score | 1–10 match against your profile |
+| fit_score | optional score from [job-fit-scorer](https://github.com/anurudhvarma/job-fit-scorer) |
 | status | shortlisted → in_progress → ready_for_review → applied → interviewing → offer / rejected / withdrawn / skipped |
 | date_found, applied_at | When it was found, and the exact date and time it was submitted |
 | salary_range, referral, resume_version | Extra context |

@@ -38,7 +38,7 @@ Read `profile/profile.md` and `profile/answer_bank.md` at the start of every run
 8. **Consent boxes need a yes per application.** Privacy-policy / terms / data-processing "I Agree" checkboxes, and buttons that also opt the user into something (e.g. "Continue adds you to our talent community"), go in the ASK list with the exact wording. Tick or click only after the user says OK for that company. Marketing/SMS opt-in radios are answered from the answer bank (No).
 
 ## Browser
-Use the built-in browser (`mcp__Claude_Browser__*`; read the `anthropic-skills:built-in-browser` skill first). The user signs in to LinkedIn there once; the sign-in persists. Prefer `get_page_text` / `read_page` / `find` over screenshots for reading; use `form_input` to fill fields. **The browser tools cannot attach files** (a page or automation can't pick a file from disk; only a person can, via the file dialog). At every resume/cover-letter upload, ask the user to click the upload button in the pane and choose `D:\Anirudh\capstones\job_automation_app\profile\resume.pdf` (tip: paste that path into the dialog's File name box and press Enter), then check the page shows the file name before moving on.
+Use the built-in browser (`mcp__Claude_Browser__*`; read the `anthropic-skills:built-in-browser` skill first). The user signs in to LinkedIn there once; the sign-in persists. Prefer `get_page_text` / `read_page` / `find` over screenshots for reading; use `form_input` to fill fields. **The browser tools cannot attach files** (a page or automation can't pick a file from disk; only a person can, via the file dialog). At every resume/cover-letter upload, ask the user to click the upload button in the pane and choose `D:\Anirudh\capstones\job_automation_app\profile\resume.pdf` (tip: paste that path into the dialog's File name box and press Enter), then check the page shows the file name before moving on. **Don't try to automate the upload:** tested 2026-11-30 (Cardinal Health, Disney) — serving the file from a local server (`tools/resume_server.py`) via fetch or an iframe is blocked by the browser's local-network protection on every site. Ask the user straight away; upload FIRST, since parsers prefill fields.
 
 ### Speed (the user wants fewer round trips)
 - **Trust the answer bank and profile.** If a question's meaning matches an answer there (any company), fill it — don't re-ask.
@@ -62,7 +62,7 @@ Use the built-in browser (`mcp__Claude_Browser__*`; read the `anthropic-skills:b
 1. Confirm or ask for filters: keywords (default "Data Engineer"), location (from profile preferences), experience level (Mid-Senior), date posted (past week), work mode.
 2. Open LinkedIn Jobs search with those filters. Read the result cards.
 3. For each promising card (respecting rule 5): open it, read the description, skip Easy Apply, skip jobs already in the tracker (match on LinkedIn job ID or company+title).
-4. Score fit 1–10 against the profile: core stack (PySpark, Databricks, SQL, ADF, AWS/Azure), years required vs ~5, location/work mode, seniority. Note missing must-haves honestly.
+4. Give a quick fit read (strong / ok / weak) against the profile: core stack, years required vs ~5, location, seniority. Note missing must-haves honestly. (Detailed 0–100 scoring lives in the separate **job-fit-scorer** project; not part of this skill.)
 5. Show a shortlist table: `# | Company | Role | Location | Fit | Why | Gaps | LinkedIn URL`.
 6. Add each shortlisted job to the tracker with status `shortlisted`.
 7. Ask which ones to apply to. Then run Mode B for each, one at a time.
@@ -103,5 +103,6 @@ id,company,role,location,work_mode,linkedin_url,apply_url,ats,fit_score,status,d
 - `status`: `shortlisted` → `in_progress` → `ready_for_review` → `applied` → `interviewing` → `offer` | `rejected` | `withdrawn` | `skipped`.
 - `follow_up_date`: applied_at + 7 days.
 - `last_update`: current date-time whenever you change the row.
+- `fit_score`: optional — fill only if the user gives one (e.g. from job-fit-scorer).
 - `resume_version`: file name of the resume uploaded (e.g. `resume.pdf`).
 Before adding a row, check for duplicates (same `linkedin_url` or same company+role).

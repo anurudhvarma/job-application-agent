@@ -6,6 +6,7 @@ One note per company site or hiring system (ATS). Read the matching note **befor
 |---|---|---|---|
 | `koch.md` | Koch Industries + affiliates (e.g. Molex) — Avature ATS | `koch.avature.net`; steps Your Information → Questions → Sign & Submit | Page 1 tested 2026-11-27 |
 | `pwc.md` | PwC firms incl. Acceleration Centres India — Phenom apply flow | `jobs-ta.pwc.com/global/en/apply?jobSeqNo=PACPACGLOBAL…WD…`; steps My Information → My Experience → App Questions 1/2, 2/2 → Voluntary Disclosures → Review | All 6 steps mapped 2026-11-30 |
+| `disney.md` | The Walt Disney Company — Phenom single-page apply | `join.disneycareers.com/.../hvhapply?jobSeqNo=TWNTWDUS…`; no account; PrimeVue dropdowns | Submitted 2026-11-30 |
 | `workday.md` | Any company on Workday (tested: Cardinal Health) | URL contains `myworkdayjobs.com`; "Autofill with Resume / Apply Manually"; Create Account per company | All 7 steps mapped 2026-11-30 |
 
 ## Patterns seen so far (apply to unknown forms too)
