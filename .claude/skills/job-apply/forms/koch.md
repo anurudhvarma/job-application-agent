@@ -6,7 +6,7 @@
 - **Account:** page 1 **creates an account** — "Create a password for your account" (Password + Confirmation,
   ≥10 chars, upper+lower+number, no personal info). → The USER types the password. Ask before account creation.
 - **Screenshots:** `screenshots/koch/01…06`.
-- **Tested:** 2026-11-27 on job 197916 (Data Engineer, Molex, Bangalore). Page 1 filled except items marked ⚠.
+- **Tested:** 2026-11-27 on a Data Engineer role (Molex). Page 1 filled except items marked ⚠.
 
 ## Page 1 — Your Information  (`*` = required)
 
@@ -24,8 +24,8 @@
 | Preferred First Name | text | blank |
 | Jurisdiction/Country * | native select | India |
 | Street Address * | text | profile: street address |
-| City * | text | Bangalore |
-| State/Province * | native select — shows "Not required" until Country is set, then loads states | Karnataka |
+| City * | text | from profile (city) |
+| State/Province * | native select — shows "Not required" until Country is set, then loads states | from profile (state) |
 | Postal Code * | text | profile: postal code |
 
 ### Contact Information
@@ -110,7 +110,7 @@ Reached after Continue on page 1 (that click creates the account). Buttons: Prev
 
 **Job-specific screening questions** (differ per job — answer only from the CV; ASK if a named tool isn't on it):
 appear as small native multi-select lists (Yes / No) — `form_input` with "Yes" or "No" works.
-Molex 197916 asked: 1-3 yrs Data Analytics & Data Engineering · pipelines with Python, SQL, **Snowflake** · Power BI.
+The tested job asked: 1-3 yrs Data Analytics & Data Engineering · pipelines with Python, SQL, **Snowflake** · Power BI.
 - Hidden selects "Automatically identified source" / "Normalized source" — ignore.
 
 ## Page 3 — Sign & Submit
@@ -120,8 +120,8 @@ Molex 197916 asked: 1-3 yrs Data Analytics & Data Engineering · pipelines with 
 - `I Agree *` checkbox = the e-signature. ⚠ Needs the user's explicit OK (it's a legal certification).
 - Buttons: Previous · Save & Finish Later · **Submit My Application** (final — only after the user says "submit").
 - There is no separate review page; page 3 is the last stop, so do the full review before leaving page 2.
-- `I Agree` checkbox: `form_input` true works (name 2459 on job 197916).
+- `I Agree` checkbox: `form_input` true works (name 2459 on the tested job).
 - Success page: `.../careers/Success?jobId=…`, heading "Your application has been submitted — Signed. Sealed.
   Delivered." Scroll to that heading before screenshotting the proof. Status later: My Applications in the profile.
-- **Full Koch run verified end to end on 2026-11-27 (Molex 197916).** Returning applicants: log in with
+- **Full Koch run verified end to end on 2026-11-27.** Returning applicants: log in with
   `python tools/passwords.py get --company "Koch"`; page 1 may then come pre-filled — verify instead of re-typing.

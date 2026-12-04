@@ -38,7 +38,7 @@ Read `profile/profile.md` and `profile/answer_bank.md` at the start of every run
 8. **Consent boxes need a yes per application.** Privacy-policy / terms / data-processing "I Agree" checkboxes, and buttons that also opt the user into something (e.g. "Continue adds you to our talent community"), go in the ASK list with the exact wording. Tick or click only after the user says OK for that company. Marketing/SMS opt-in radios are answered from the answer bank (No).
 
 ## Browser
-Use the built-in browser (`mcp__Claude_Browser__*`; read the `anthropic-skills:built-in-browser` skill first). The user signs in to LinkedIn there once; the sign-in persists. Prefer `get_page_text` / `read_page` / `find` over screenshots for reading; use `form_input` to fill fields. **The browser tools cannot attach files** (a page or automation can't pick a file from disk; only a person can, via the file dialog). At every resume/cover-letter upload, ask the user to click the upload button in the pane and choose `D:\Anirudh\capstones\job_automation_app\profile\resume.pdf` (tip: paste that path into the dialog's File name box and press Enter), then check the page shows the file name before moving on. **Don't try to automate the upload:** tested 2026-11-30 (Cardinal Health, Disney) — serving the file from a local server (`tools/resume_server.py`) via fetch or an iframe is blocked by the browser's local-network protection on every site. Ask the user straight away; upload FIRST, since parsers prefill fields.
+Use the built-in browser (`mcp__Claude_Browser__*`; read the `anthropic-skills:built-in-browser` skill first). The user signs in to LinkedIn there once; the sign-in persists. Prefer `get_page_text` / `read_page` / `find` over screenshots for reading; use `form_input` to fill fields. **The browser tools cannot attach files** (a page or automation can't pick a file from disk; only a person can, via the file dialog). At every resume/cover-letter upload, ask the user to click the upload button in the pane and choose `profile\resume.pdf` in this project (tip: paste its full path into the dialog's File name box and press Enter), then check the page shows the file name before moving on. **Don't try to automate the upload:** tested 2026-11-30 (Cardinal Health, Disney) — serving the file from a local server (`tools/resume_server.py`) via fetch or an iframe is blocked by the browser's local-network protection on every site. Ask the user straight away; upload FIRST, since parsers prefill fields.
 
 ### Speed (the user wants fewer round trips)
 - **Trust the answer bank and profile.** If a question's meaning matches an answer there (any company), fill it — don't re-ask.
@@ -55,10 +55,13 @@ Use the built-in browser (`mcp__Claude_Browser__*`; read the `anthropic-skills:b
 - **If the form forces a deviation** (a value missing from a list, a field that wipes another, an entry that vanishes), do NOT
   decide yourself: stop before Submit, say exactly what the form won't accept, and offer choices — even if the user already said "submit".
 - **Verify on Review** that every work entry and every education entry is present, with all fields, before asking for / doing Submit.
+- **Blur after filling** (`document.activeElement.blur()`): a focused `type=number` field changes when the page is scrolled (Keka, 2026-12-02). Re-read all values right before Submit, not only after filling.
 
 ---
 
 ## Mode A — Find jobs  (`/job-apply search [extra filters]`)
+**Prefer the find-de-jobs shortlist.** If the user-level skill `find-de-jobs` is available, don't search LinkedIn here. Use its shortlist instead (`python ~/.claude/skills/find-de-jobs/scripts/jobs.py export --top 15`, which writes `jobs_shortlist.xlsx` in that skill's project), or hand over to the **job-pipeline** skill for the full find → apply flow. Copy the job's `job_id` into the tracker's `source_job_id`. Use the steps below only when find-de-jobs isn't available, or the user asks for a manual LinkedIn search.
+
 1. Confirm or ask for filters: keywords (default "Data Engineer"), location (from profile preferences), experience level (Mid-Senior), date posted (past week), work mode.
 2. Open LinkedIn Jobs search with those filters. Read the result cards.
 3. For each promising card (respecting rule 5): open it, read the description, skip Easy Apply, skip jobs already in the tracker (match on LinkedIn job ID or company+title).
@@ -97,8 +100,10 @@ Show a summary (counts by status, applications this week, follow-ups due), or up
 File: `tracker/applications.csv` (UTF-8, comma-separated, quote any field containing commas). Opens in Excel — if Excel has it open, writes fail: ask the user to close it.
 Columns (keep this order; leave unknown cells empty):
 ```
-id,company,role,location,work_mode,linkedin_url,apply_url,ats,fit_score,status,date_found,applied_at,salary_range,resume_version,referral,follow_up_date,last_update,notes
+id,company,role,location,work_mode,linkedin_url,apply_url,ats,fit_score,status,date_found,applied_at,salary_range,resume_version,referral,follow_up_date,last_update,notes,source_job_id,applicant_band
 ```
+- `source_job_id`: the find-de-jobs id (`li_…` / `nk_…`) when the job came from its shortlist; empty otherwise. Use it for duplicate checks too.
+- `applicant_band`: `0-10` / `10-50` / `50-100` / `100+`, from `jobs.py mark-applied` run **after** submitting (see job-pipeline Stage 4).
 - `id`: `YYYYMMDD-NN` (date found + running number for that day).
 - `status`: `shortlisted` → `in_progress` → `ready_for_review` → `applied` → `interviewing` → `offer` | `rejected` | `withdrawn` | `skipped`.
 - `follow_up_date`: applied_at + 7 days.

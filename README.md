@@ -23,7 +23,19 @@ and a from-scratch **Python agent loop** (`learning/`) using the Anthropic API t
 - **Privacy by design.** All personal data (`profile/`, `tracker/`, `applications/`, resume, screenshots) is git-ignored;
   `examples/` shows the expected formats with placeholders.
 
-Companion project: **[job-fit-scorer](https://github.com/anurudhvarma/job-fit-scorer)** — scores how well a CV fits a job (0–100) before applying.
+Companion projects:
+- **[find-de-jobs](https://github.com/anurudhvarma/find-de-jobs)** finds freshly posted Data Engineering jobs on LinkedIn and Naukri, screens out agency and spam postings, and records how early you applied (applicant band).
+- **[job-fit-scorer](https://github.com/anurudhvarma/job-fit-scorer)** scores how well a CV fits a job (0–100) before applying.
+
+### End-to-end pipeline (`/job-pipeline`)
+A thin coordinating skill (`.claude/skills/job-pipeline/`) chains the projects without copying either one:
+**find-de-jobs** refreshes and shortlists (15 LinkedIn + 15 Naukri), then **you pick**. **job-apply** fills each company form up
+to the review stop, then **you submit**. After that, find-de-jobs records your applicant band (0-10 / 10-50 / 50-100 / 100+),
+and both trackers stay linked by a shared `source_job_id`. find-de-jobs runs as a user-level skill linked from its own repo:
+
+```powershell
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\find-de-jobs" -Target "<path-to-find-de-jobs>\.claude\skills\find-de-jobs"
+```
 
 ## Tech
 Claude Code (skills, built-in browser automation) · Python (`anthropic`, `keyring`, `csv`, `http.server`) · Markdown/CSV data files
@@ -47,6 +59,8 @@ job_automation_app/
 │
 ├── .claude/
 │   └── skills/
+│       ├── job-pipeline/
+│       │   └── SKILL.md          ← coordinates find-de-jobs → pick → job-apply → applicant band
 │       └── job-apply/
 │           ├── SKILL.md          ← THE SKILL: step-by-step instructions Claude follows
 │           └── forms/            ← one note per company site / ATS (koch.md, workday.md…)

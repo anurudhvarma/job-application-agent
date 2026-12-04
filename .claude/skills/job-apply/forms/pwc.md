@@ -9,7 +9,7 @@
 - **Navigation:** the bottom **Next** (`button[type=submit]`) saves the step and advances; it is NOT the final submit.
   Direct URL `.../apply?jobSeqNo=<seq>` skips the job page.
 - **All fields are native `<select>` / `<input>` / `<textarea>`** → `form_input` works; labels via `label[for=id]`.
-- **Tested:** 2026-11-30 on 775383WD (Data Engineer (Snowflake) - Senior Associate, Bangalore). All 6 steps mapped. Steps 1–5 filled (user + skill).
+- **Tested:** 2026-11-30 on a Data Engineer role. All 6 steps mapped. Steps 1–5 filled (user + skill).
 
 ## Step 1 — My Information  (`*` = required)
 | Field | Type | Value |
@@ -24,10 +24,10 @@
 | Local Given Name(s) / Local Family Name | text | blank |
 | I have a preferred name | select Yes/No | No |
 | Address Line 1 * | text | answer bank: address line 1 |
-| Address Line 2 * | text (**required here**) | Bangalore, India |
-| City * | text | Bengaluru |
+| Address Line 2 * | text (**required here**) | from profile |
+| City * | text | from profile (city) |
 | Postal Code * | text | profile |
-| Region | select (Indian states) | Karnataka (user left blank 2026-11-30 — optional) |
+| Region | select (Indian states) | from profile (optional) |
 | Email * | text | profile |
 | Phone Device Type * | select Landline/Mobile | Mobile |
 | Country / Territory Phone Code * | select, labels like `India (+91)` | India (+91) |
@@ -41,15 +41,15 @@
 - **Add education** (repeatable): School or University *, Degree (select, optional), Field of Study (select, long list, optional),
   From / To (Actual or Expected) (`YYYY`). Parser fills school + years but **not Degree / Field**.
   Set both from profile "Education" (PwC's lists are long and specific, e.g. "Master of Science", "Bachelor of Technology",
-  "Advanced Mechanical Engineering"). Ask before setting if unsure.
+  "<your exact degree name>"). Ask before setting if unsure.
 - **Skills:** tag textarea "Type to add Skills" — parser fills ~30 skills from the CV. Snowflake is NOT added by the parser (not on CV) — ask whether to add.
 - **Websites:** "+ Add website" (optional). **Social Network URL → LinkedIn** (text, optional): profile LinkedIn URL.
 
 ## Step 3 — Application Questions 1 of 2  (consent — ASK per application, rule 8)
 | Question (exact wording, shortened) | Type | Value |
 |---|---|---|
-| "I agree to have my personal data processed by PwC for the purpose of recruitment for other positions than the one I have initially applied for. In the case you do not provide consent, your data will be removed…" * | select Yes/No | Yes (user, 2026-11-30) — still confirm per application |
-| "I consent to receive communication, including electronic communication, from entities within the PwC network about job related events … beyond the scope of this job application." * | select No/Yes (note: **No listed first**) | No (user, 2026-11-30) |
+| "I agree to have my personal data processed by PwC for the purpose of recruitment for other positions than the one I have initially applied for. In the case you do not provide consent, your data will be removed…" * | select Yes/No | Yes — still confirm per application |
+| "I consent to receive communication, including electronic communication, from entities within the PwC network about job related events … beyond the scope of this job application." * | select No/Yes (note: **No listed first**) | No |
 
 ## Step 4 — Application Questions 2 of 2  (`stepname=applicationQuestionnaire`, all required except variable pay)
 Selects show only when scrolled into view in `read_page`; use `find "combobox"` to get refs for all of them.
@@ -59,12 +59,12 @@ Selects show only when scrolled into view in `read_page`; use `find "combobox"` 
 | Now or in future need PwC visa/work-authorization sponsorship? * | select Yes/No | No (India roles) |
 | Related to a PwC partner, principal or employee? If yes, name + relationship * | **textarea** | No |
 | How much notice must you give your current employer? * | textarea | answer bank: notice period |
-| Ever applied, interviewed, received an offer, or been employed with PwC / predecessors? If yes, firm, date, location, position, name * | textarea | No on first PwC application (user, 2026-11-30); afterwards "Yes — applied online <date>, PwC AC India, <role> (<job id>), <full name>" |
+| Ever applied, interviewed, received an offer, or been employed with PwC / predecessors? If yes, firm, date, location, position, name * | textarea | No on first PwC application; afterwards "Yes — applied online <date>, PwC AC India, <role> (<job id>), <full name>" |
 | Currently or previously third-party labor / independent contractor to PwC? * | select Yes/No | No |
 | Subject to a non-compete or other restriction on joining PwC? If yes, describe * | textarea | No |
-| Hold the professional certifications / clearance in the job description? * | select Yes/No/Not applicable | Yes (user chose Yes 2026-11-30, JD listed none) — confirm per job |
+| Hold the professional certifications / clearance in the job description? * | select Yes/No/Not applicable | Yes — confirm per job |
 | Current annual fixed compensation * | **number** input (digits only) | answer bank: current CTC |
-| Current annual variable pay (bonus, incentives…) | textarea, optional | blank (user, 2026-11-30) |
+| Current annual variable pay (bonus, incentives…) | textarea, optional | blank |
 
 ## Step 5 — Voluntary Disclosures  (`stepname=voluntaryInformation`)
 Despite the name, most fields are **required**. Values: profile.md → "Voluntary / sensitive questions" / answer bank.
@@ -93,7 +93,7 @@ Expected success text (from site config): "Successfully applied." or "Your appli
 - URL carries `candidateId` (C0000…) and a Workday Candidate Home link `pwc.wd3.myworkdayjobs.com/CRM_Experienced_Careers_Site/login?...`.
 - PwC asks you to **create a Workday Candidate Home account** to track progress ("progression … will be delayed" otherwise).
   Account creation needs the user's OK → `tools/passwords.py new --company "PwC" --url "https://pwc.wd3.myworkdayjobs.com/CRM_Experienced_Careers_Site"`.
-- Confirmation email follows. Verified end-to-end 2026-11-30 (775383WD).
+- Confirmation email follows. Verified end-to-end 2026-11-30.
 
 ## Quirks
 - **`form_input` on step 4 did not register with the page's framework** — values showed in the DOM but Next silently did nothing

@@ -2,7 +2,7 @@
 
 - **Recognize it:** `<company>.wd1|wd3|wd5.myworkdayjobs.com/<site>/job/<loc>/<Title>_<reqId>/apply`. Company career pages
   (e.g. jobs.cardinalhealth.com) link "Apply" straight there. Footer "© Workday, Inc."
-- **Tested:** 2026-11-30, Cardinal Health Data Engineer 20191051 (`cardinalhealth.wd1.myworkdayjobs.com/EXT`). All steps mapped; submitted end-to-end.
+- **Tested:** 2026-11-30, Cardinal Health (`cardinalhealth.wd1.myworkdayjobs.com/EXT`). All steps mapped; submitted end-to-end.
 - **Account per company tenant** (each company's Workday is separate). Start page: "Autofill with Resume" / "Apply Manually" /
   "Use My Last Application" (reuses last resume + answers on the SAME tenant — use it for repeat applications there).
   Choosing one → **Create Account**: Email, Password, Verify New Password, **"Agree" checkbox (Applicant Privacy Notice)** →
@@ -51,7 +51,7 @@
   other blank, or use a different valid field. Always confirm BOTH degrees on Review.
 - **Field of Study** is a search dialog (mobile layout: full-screen "Field of Study" + Search box + radio results + Done).
   Scripted value-setting doesn't trigger the search — click the field, click the Search box, `type` the text, press Enter, click
-  the result. Search "Advanced Mechanical Engineering with Management" → no match; "Mechanical Engineering" works.
+  the result. Search "<your exact degree name>" → no match; "Mechanical Engineering" works.
 - **Location** in Work Experience is a plain text box (no picker) — type the city (see profile "Job locations").
 - Resume parser is weaker than PwC's: always re-check company names, descriptions, degree, years, name case, phone.
 - `read_page` only lists visible elements — use `javascript_tool` to read all fields at once.
